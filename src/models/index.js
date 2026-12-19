@@ -1,57 +1,67 @@
-const Sequelize = require ('../config/db');
-const User = require ('./user');
-const Service = require ('./service');
-const Booking = require ('./Booking');
-const Availability = require ('./availability');
-const AvailabilityException = require ('./availabilityException')
+const sequelize = require('../config/db');
+const User = require('./user');
+const Service = require('./service');
+const Booking = require('./booking');
+const Availability = require('./availability');
+const AvailabilityException = require('./availabilityException');
 
-User.hasMany (Service, {
-    foreignKey: 'providerId',
-    as: 'services'
+
+User.hasMany(Service, { 
+    foreignKey: 'providerId', 
+    as: 'services' 
 });
-Service.belongsTo (User, {
-    foreignKey: 'ProviderId',
-    as: 'provider'
+Service.belongsTo(User, { 
+    foreignKey: 'providerId', 
+    as: 'provider' 
 });
 
-User.hasMany (Booking, {
-    foreignKey: 'customerId',
-    as: 'customerBookings'
+User.hasMany(Availability, { 
+    foreignKey: 'providerId', 
+    as: 'availability' 
 });
-Booking.belongsTo(User, {
-    foreignKey: 'customerId',
-    as: 'customer'
+Availability.belongsTo(User, { 
+    foreignKey: 'providerId', 
+    as: 'provider' 
 });
-User.hasMany (Availability, {
-    foreignKey: 'providerId',
-    as: 'provider'
+
+User.hasMany(AvailabilityException, { 
+    foreignKey: 'providerId', 
+    as: 'daysOff' 
 });
-Availability.belongsTo (Availability, {
-    foreignKey: 'providerId',
-    as: 'availability'
+AvailabilityException.belongsTo(User, { 
+    foreignKey: 'providerId', 
+    as: 'provider' 
 });
-User.hasMany (Booking, {
-    foreignKey: 'providerId',
-    as: 'providerBookings'
+
+User.hasMany(Booking, { 
+    foreignKey: 'customerId', 
+    as: 'customerBookings' 
 });
-User.belongsTo (Booking, {
-    foreignKey: 'providerId',
-    as: 'provider'
+Booking.belongsTo(User, { 
+    foreignKey: 'customerId', 
+    as: 'customer' 
 });
-User.hasMany(Service, {
-    foreignKey: 'serviceId',
-    as: 'bookings'
+
+User.hasMany(Booking, { 
+    foreignKey: 'providerId', 
+    as: 'providerBookings' 
 });
-Booking.belongsTo (Service, {
-    foreignKey: 'serviceId',
-    as: 'services'
+Booking.belongsTo(User, { 
+    foreignKey: 'providerId', 
+    as: 'provider' 
 });
-User.hasMany (AvailabilityException, {
-    foreignKey: 'providerId',
-    as: 'daysOff'
+
+Booking.belongsTo(User, 
+    { foreignKey: 'cancelledBy', 
+        as: 'cancelledByUser' 
+    });
+
+Service.hasMany(Booking, { 
+    foreignKey: 'serviceId', 
+    as: 'bookings' 
 });
-AvailabilityException.belongsTo(User,{
-    foreignKey: 'providerId',
-    as: 'provider'
-});
-module.exports = {Sequelize, User, Service, Booking, Availability}
+Booking.belongsTo(Service, { 
+    foreignKey: 'serviceId', 
+    as: 'service' });
+
+module.exports = {sequelize, User, Service, Booking, Availability, AvailabilityException,};

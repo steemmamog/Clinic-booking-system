@@ -28,34 +28,30 @@ const Booking = sequelize.define('Booking', {
   },
   endAt: { 
     type: DataTypes.DATE, 
-    allowNull: false
- },
+    allowNull: false 
+  },
   status: {
     type: DataTypes.ENUM('pending', 'confirmed', 'cancelled', 'completed'),
     allowNull: false,
     defaultValue: 'pending',
   },
-  confirmedAt: {
-    type: DataTypes.DATE,
-    allowNull: true
+  confirmedAt: { 
+    type: DataTypes.DATE, 
+    allowNull: true 
   },
-  cancelledAt: {
-    type: DataTypes.DATE,
-    allowNull: true
+  cancelledAt: { 
+    type: DataTypes.DATE, 
+    allowNull: true 
   },
   cancelledBy: {
     type: DataTypes.UUID,
     allowNull: true,
-    references: {
-      model: 'Users',
-      key: 'Id'
-    },
+    references: { model: 'Users', key: 'id' },
   },
-
-  CancelReason: {
-    type: DataTypes.TEXT,
-    allowNull: false
-  }
+  cancelReason: { 
+    type: DataTypes.TEXT, 
+    allowNull: true 
+  },
 });
 
 module.exports = Booking;
