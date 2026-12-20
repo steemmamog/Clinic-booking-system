@@ -12,5 +12,12 @@ const base = {
 module.exports = {
   development: base,
   test: { ...base, database: process.env.DB_NAME_TEST },
-  production: base,
+  production: {
+    use_env_variable: 'DATABASE_URL',
+    dialect: 'postgres',
+    dialectOptions:
+      process.env.DB_SSL === 'true'
+        ? { ssl: { require: true, rejectUnauthorized: false } }
+        : {},
+  },
 };

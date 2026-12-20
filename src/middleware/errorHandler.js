@@ -16,7 +16,9 @@ function errorHandler(err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: { message: 'Invalid JSON' } });
   }
-
+if (err.name === 'SequelizeExclusionConstraintError') {
+    return res.status(409).json({ error: { message: 'This time slot is already booked' } });
+  }
   console.error(err);
   res.status(500).json({ error: { message: 'Internal server error' } });
 }
