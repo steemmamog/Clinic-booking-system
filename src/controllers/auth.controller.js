@@ -9,8 +9,16 @@ async function register(req, res, next) {
   }
 }
 
-async function login(req, res) {
-  res.status(501).json({ message: 'login not implemented yet' });
+async function login(req, res, next) {
+  try {
+    const result = await authService.login(req.body);
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
 }
 
-module.exports = { register, login };
+async function me(req, res) {
+  res.status(200).json({ user: req.user });
+}
+module.exports = { register, login, me };
